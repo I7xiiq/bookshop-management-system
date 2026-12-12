@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=cpp,qt" alt="C++ and Qt" />
+<img src="https://skillicons.dev/icons?i=cpp,qt,cmake,git,github,vscode" alt="C++, Qt, CMake, Git, GitHub and VS Code" />
 
 # Bookshop Management System
 
@@ -8,7 +8,6 @@
 
 ![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
 ![Qt 6](https://img.shields.io/badge/Qt-6-41CD52?style=for-the-badge&logo=qt&logoColor=white)
-![Status](https://img.shields.io/badge/Status-In%20Development-orange?style=for-the-badge)
 
 [Features](#features) • [Architecture](#architecture) • [Getting Started](#getting-started) • [Author](#author)
 
@@ -22,16 +21,16 @@ Bookshop Management System is a C++ and Qt project that applies Object-Oriented 
 
 ## Features
 
-| Feature | Description | Status |
-|---|---|---|
-| Book management | Add, edit, delete and view books (ISBN, title, author, category, price, quantity) | Planned |
-| Search and filter | By title, author, ISBN or category | Planned |
-| Customers | Register and manage customers and their purchase history | Planned |
-| Sales | Select books, calculate totals, update stock and generate a receipt | Planned |
-| Stock alerts | Highlight low stock (3 or fewer) and block out-of-stock sales | Planned |
-| Reports | Daily sales total and best-selling books | Planned |
-| User roles | Admin and Cashier access | Planned |
-| Persistence | Save and load data from files | Planned |
+| Feature | Description |
+|---|---|
+| Book management | Add, edit, delete and view books (ISBN, title, author, category, price, quantity) |
+| Search and filter | By title, author, ISBN or category |
+| Customers | Register and manage customers and their purchase history |
+| Sales | Select books, calculate totals, update stock and generate a receipt |
+| Stock alerts | Highlight low stock (3 or fewer) and block out-of-stock sales |
+| Reports | Daily sales total and best-selling books |
+| User roles | Admin and Cashier access |
+| Persistence | Save and load data from files |
 
 ## Architecture
 
@@ -72,22 +71,21 @@ classDiagram
 
 ```
 bookshop-management-system/
-├── include/          # Header files
-├── src/              # Business logic
-├── gui/              # Qt window
-├── data/             # Sample data files
-├── docs/             # UML diagram, user manual and report
+├── main.cpp              # Entry point and dark theme
+├── Models.h              # Book, Customer, OrderItem, Order
+├── Inventory.h           # Book collection and search
+├── User.h                # User, Admin, Cashier
+├── StorageManager.h      # Save and load files
+├── BookshopApp.h / .cpp  # Qt interface
 ├── CMakeLists.txt
-├── .gitignore
-└── README.md
+└── data/                 # books.txt, customers.txt, sales.txt
 ```
 
 ## Getting Started
 
 ### Prerequisites
 
-- [Qt 6](https://www.qt.io/download-qt-installer-oss) with a C++ compiler (MinGW or MSVC)
-- CMake 3.16 or newer
+- [Qt 6](https://www.qt.io/download-qt-installer-oss) with MinGW 64-bit, CMake and Ninja
 - Git
 
 ### Build and Run
@@ -95,9 +93,11 @@ bookshop-management-system/
 ```bash
 git clone https://github.com/I7xiiq/bookshop-management-system.git
 cd bookshop-management-system
+cmake -S . -B build
+cmake --build build
 ```
 
-Open `CMakeLists.txt` in **Qt Creator**, select a Qt 6 kit, then press **Run** (`Ctrl+R`).
+Run `build/Bookshop.exe`, then choose **Admin** or **Cashier**. The Qt and MinGW `bin` folders must be on your `PATH`, or open `CMakeLists.txt` in Qt Creator and press **Run**.
 
 ## Author
 
