@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=cpp,qt,cmake" alt="C++, Qt and CMake" />
+<img src="https://skillicons.dev/icons?i=cpp,qt" alt="C++ and Qt" />
 
 # Bookshop Management System
 
@@ -8,7 +8,6 @@
 
 ![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
 ![Qt 6](https://img.shields.io/badge/Qt-6-41CD52?style=for-the-badge&logo=qt&logoColor=white)
-![CMake](https://img.shields.io/badge/CMake-3.16+-064F8C?style=for-the-badge&logo=cmake&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange?style=for-the-badge)
 
 [Features](#features) • [Architecture](#architecture) • [Getting Started](#getting-started) • [Author](#author)
@@ -25,36 +24,49 @@ Bookshop Management System is a C++ and Qt project that applies Object-Oriented 
 
 | Feature | Description | Status |
 |---|---|---|
-| Book management | Add, edit and delete books | Planned |
-| Search | Find books by title, author or ISBN | Planned |
-| Inventory | Track stock quantities | Planned |
-| Customers | Manage customer records | Planned |
-| Orders | Create orders and calculate totals | Planned |
+| Book management | Add, edit, delete and view books (ISBN, title, author, category, price, quantity) | Planned |
+| Search and filter | By title, author, ISBN or category | Planned |
+| Customers | Register and manage customers and their purchase history | Planned |
+| Sales | Select books, calculate totals, update stock and generate a receipt | Planned |
+| Stock alerts | Highlight low stock (3 or fewer) and block out-of-stock sales | Planned |
+| Reports | Daily sales total and best-selling books | Planned |
+| User roles | Admin and Cashier access | Planned |
 | Persistence | Save and load data from files | Planned |
 
 ## Architecture
 
 ```mermaid
-flowchart LR
-    GUI[Qt GUI] --> Inventory
-    GUI --> Order
-    Inventory --> Book
-    Order --> Book
+classDiagram
+    User <|-- Admin
+    User <|-- Cashier
+    Inventory o-- Book
+    Order *-- OrderItem
+    OrderItem --> Book
     Order --> Customer
+    BookshopApp --> Inventory
+    BookshopApp --> Order
+    BookshopApp --> User
+    BookshopApp --> StorageManager
 ```
 
 | Class | Responsibility |
 |---|---|
-| `Book` | Title, author, ISBN, price and quantity |
-| `Inventory` | Stores books and handles add, remove and search |
-| `Customer` | Customer information |
-| `Order` | Purchased books and total price |
+| `Book` | Book details and stock quantity |
+| `Customer` | Customer data and purchase history |
+| `Inventory` | Add, remove, search and update stock |
+| `Order` | A sale with its items and total |
+| `OrderItem` | A book and the purchased quantity |
+| `User`, `Admin`, `Cashier` | Role-based access to system functions |
+| `StorageManager` | Saves and loads data files |
+| `BookshopApp` | The Qt window that ties the system together |
 
-### OOP Principles
+### OOP Concepts
 
-- **Encapsulation:** data is private and accessed through methods.
-- **Abstraction:** the GUI uses the classes without knowing how data is stored.
-- **Inheritance and polymorphism:** applied where they fit, such as different book types.
+- **Encapsulation:** private fields with getters, setters and validation.
+- **Inheritance:** `Admin` and `Cashier` derive from the abstract `User` class.
+- **Polymorphism:** each role overrides the permission methods.
+- **Association and composition:** an `Order` contains `OrderItem`s that reference books.
+- **Exception handling:** insufficient stock, invalid ISBN and missing records.
 
 ## Project Structure
 
@@ -62,7 +74,9 @@ flowchart LR
 bookshop-management-system/
 ├── include/          # Header files
 ├── src/              # Business logic
-├── gui/              # Qt windows and widgets
+├── gui/              # Qt window
+├── data/             # Sample data files
+├── docs/             # UML diagram, user manual and report
 ├── CMakeLists.txt
 ├── .gitignore
 └── README.md
