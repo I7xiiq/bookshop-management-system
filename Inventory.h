@@ -3,7 +3,7 @@
 #include "Models.h"
 
 // Make all letters small, so search ignores capital letters
-string toLowerText(string text)
+inline string toLowerText(string text)
 {
     for (char &c : text)
         c = tolower(c);
