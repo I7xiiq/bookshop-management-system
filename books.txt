@@ -1,0 +1,5 @@
+9780132350884|Clean Code|Robert C. Martin|Programming|45.50|12
+9780201633610|Design Patterns|Erich Gamma|Software Engineering|55.00|2
+9780131103627|The C Programming Language|Brian Kernighan|Programming|40.00|8
+9780262033848|Introduction to Algorithms|Thomas H. Cormen|Computer Science|85.00|3
+9781492056355|Fluent Python|Luciano Ramalho|Programming|50.00|15
