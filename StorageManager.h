@@ -3,9 +3,7 @@
 #include <sstream>
 #include "Inventory.h"
 
-#ifndef DATA_DIR
-#define DATA_DIR "data/"
-#endif
+
 
 // Saves and loads data. Each line is one record, fields separated by |
 class StorageManager {
