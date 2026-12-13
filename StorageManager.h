@@ -3,8 +3,6 @@
 #include <sstream>
 #include "Inventory.h"
 
-
-
 // Saves and loads data. Each line is one record, fields separated by |
 class StorageManager {
 private:
@@ -56,6 +54,7 @@ public:
     static void save(string dir, const Inventory &inv, const vector<Customer> &customers, const vector<Order> &sales)
     {
         ofstream books(dir + "books.txt");
+        books.precision(10);
         for (Book b : inv.getBooks())
             books << b.getIsbn() << '|' << b.getTitle() << '|' << b.getAuthor() << '|'
                   << b.getCategory() << '|' << b.getPrice() << '|' << b.getQuantity() << '\n';
@@ -65,6 +64,7 @@ public:
             people << c.getId() << '|' << c.getName() << '|' << c.getPhone() << '\n';
 
         ofstream file(dir + "sales.txt");
+        file.precision(10);
         for (int i = 0; i < sales.size(); i++)
             for (OrderItem it : sales[i].getItems())
                 file << i + 1 << '|' << sales[i].getCustomerId() << '|' << sales[i].getDate() << '|'

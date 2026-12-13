@@ -1,4 +1,5 @@
 #pragma once
+#include <cctype>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -14,7 +15,12 @@ private:
 public:
     Book(string i, string t, string a, string c, double p, int q)
     {
-        if (i.length() < 10) throw invalid_argument("Invalid ISBN");
+        int digits = 0;
+        for (char ch : i) {
+            if (isdigit(ch) || ch == 'X') digits++;
+            else if (ch != '-') throw invalid_argument("Invalid ISBN");
+        }
+        if (digits != 10 && digits != 13) throw invalid_argument("Invalid ISBN");
         if (t.empty())       throw invalid_argument("Title is empty");
         isbn = i;
         title = t;
