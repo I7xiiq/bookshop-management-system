@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/">
+        <file>style.qss</file>
+        <file>seed/books.txt</file>
+        <file>seed/customers.txt</file>
+        <file>seed/sales.txt</file>
+    </qresource>
+</RCC>

@@ -38,26 +38,29 @@ Bookshop Management System is a C++ and Qt project that applies Object-Oriented 
 classDiagram
     User <|-- Admin
     User <|-- Cashier
+    Bookshop --> Inventory
+    Bookshop --> Cart
+    Bookshop --> Customer
+    Bookshop --> Order
+    Bookshop --> StorageManager
     Inventory o-- Book
+    Cart *-- OrderItem
     Order *-- OrderItem
-    OrderItem --> Book
-    Order --> Customer
-    BookshopApp --> Inventory
-    BookshopApp --> Order
-    BookshopApp --> User
-    BookshopApp --> StorageManager
+    MainWindow --> Bookshop
+    MainWindow --> User
 ```
 
 | Class | Responsibility |
 |---|---|
-| `Book` | Book details and stock quantity |
-| `Customer` | Customer data and purchase history |
-| `Inventory` | Add, remove, search and update stock |
-| `Order` | A sale with its items and total |
-| `OrderItem` | A book and the purchased quantity |
+| `Book` | Book details, validated ISBN (10 or 13 with checksum) and stock |
+| `Customer` | Customer data |
+| `OrderItem`, `Order` | A sale and its lines; money is stored as whole cents |
+| `Inventory` | Add, remove, search and sell books |
+| `Cart` | The sale being built; merges repeated books and checks stock |
+| `Bookshop` | All business rules: checkout, IDs, reports. Saves after every change |
+| `StorageManager` | Loads and saves the data files; reports bad lines instead of skipping them |
 | `User`, `Admin`, `Cashier` | Role-based access to system functions |
-| `StorageManager` | Saves and loads data files |
-| `BookshopApp` | The Qt window that ties the system together |
+| `MainWindow`, `BookDialog`, `CustomerDialog` | The Qt interface; display only, no business logic |
 
 ### OOP Concepts
 
@@ -65,21 +68,43 @@ classDiagram
 - **Inheritance:** `Admin` and `Cashier` derive from the abstract `User` class.
 - **Polymorphism:** each role overrides the permission methods.
 - **Association and composition:** an `Order` contains `OrderItem`s that reference books.
-- **Exception handling:** insufficient stock, invalid ISBN and missing records.
+- **Exception handling:** insufficient stock, invalid ISBN, missing records and broken data files.
 
 ## Project Structure
 
 ```
 bookshop-management-system/
-├── main.cpp              # Entry point and dark theme
-├── Models.h              # Book, Customer, OrderItem, Order
-├── Inventory.h           # Book collection and search
-├── User.h                # User, Admin, Cashier
-├── StorageManager.h      # Save and load files
-├── BookshopApp.h / .cpp  # Qt interface
-├── CMakeLists.txt
-└── data/                 # books.txt, customers.txt, sales.txt
+├── src/
+│   ├── main.cpp
+│   ├── models/      book, customer, order, order-item, isbn, money
+│   ├── roles/       user, admin, cashier
+│   ├── core/        bookshop, inventory, cart, reports
+│   ├── storage/     storage-manager
+│   └── ui/          main-window, book-dialog, customer-dialog, format
+├── resources/
+│   ├── style.qss    dark theme
+│   └── seed/        starting books, customers and sales
+└── CMakeLists.txt
 ```
+
+## Data
+
+On first run the seed files are copied to the app data folder, and every change is saved there:
+
+- Windows: `%APPDATA%/Bookshop`
+- Linux: `~/.local/share/Bookshop`
+- macOS: `~/Library/Application Support/Bookshop`
+
+Files are written atomically, so a crash while saving never leaves a half-written file. If a file has a broken line, the app names the file and line and stops instead of dropping it.
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `Ctrl+F` | Search books |
+| `Enter` / double-click | Edit the selected book or customer |
+| `Delete` | Delete the selected book or customer, or remove the selected sale item |
+| `Alt` + underlined letter | Switch tabs and jump to fields |
 
 ## Getting Started
 
