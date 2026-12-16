@@ -38,26 +38,29 @@ Bookshop Management System is a C++ and Qt project that applies Object-Oriented 
 classDiagram
     User <|-- Admin
     User <|-- Cashier
+    Bookshop --> Inventory
+    Bookshop --> Cart
+    Bookshop --> Customer
+    Bookshop --> Order
+    Bookshop --> StorageManager
     Inventory o-- Book
+    Cart *-- OrderItem
     Order *-- OrderItem
-    OrderItem --> Book
-    Order --> Customer
-    BookshopApp --> Inventory
-    BookshopApp --> Order
-    BookshopApp --> User
-    BookshopApp --> StorageManager
+    MainWindow --> Bookshop
+    MainWindow --> User
 ```
 
 | Class | Responsibility |
 |---|---|
 | `Book` | Book details and stock quantity |
-| `Customer` | Customer data and purchase history |
-| `Inventory` | Add, remove, search and update stock |
-| `Order` | A sale with its items and total |
-| `OrderItem` | A book and the purchased quantity |
+| `Customer` | Customer data (phone must be digits) |
+| `OrderItem`, `Order` | A sale and the books in it |
+| `Inventory` | Add, remove, search and sell books |
+| `Cart` | The current sale; adds up the same book and checks stock |
+| `Bookshop` | The business rules: checkout, customer IDs and reports |
+| `StorageManager` | Saves safely and loads data files; reports the line of a broken record |
 | `User`, `Admin`, `Cashier` | Role-based access to system functions |
-| `StorageManager` | Saves and loads data files |
-| `BookshopApp` | The Qt window that ties the system together |
+| `MainWindow`, `BookDialog`, `CustomerDialog` | The Qt interface; it only shows data and calls `Bookshop` |
 
 ### OOP Concepts
 
@@ -65,21 +68,24 @@ classDiagram
 - **Inheritance:** `Admin` and `Cashier` derive from the abstract `User` class.
 - **Polymorphism:** each role overrides the permission methods.
 - **Association and composition:** an `Order` contains `OrderItem`s that reference books.
-- **Exception handling:** insufficient stock, invalid ISBN and missing records.
+- **Exception handling:** insufficient stock, invalid ISBN, missing records and broken data files.
 
 ## Project Structure
 
 ```
 bookshop-management-system/
-├── main.cpp              # Entry point and dark theme
-├── Models.h              # Book, Customer, OrderItem, Order
-├── Inventory.h           # Book collection and search
-├── User.h                # User, Admin, Cashier
-├── StorageManager.h      # Save and load files
-├── BookshopApp.h / .cpp  # Qt interface
-├── CMakeLists.txt
-└── data/                 # books.txt, customers.txt, sales.txt
+├── src/
+│   ├── main.cpp      Entry point and dark theme
+│   ├── models/       book, customer, order, order-item
+│   ├── roles/        user, admin, cashier
+│   ├── core/         bookshop, inventory, cart, reports
+│   ├── storage/      storage-manager
+│   └── ui/           main-window, book-dialog, customer-dialog, format
+├── data/             books.txt, customers.txt, sales.txt
+└── CMakeLists.txt
 ```
+
+Double-click a book or customer to edit it.
 
 ## Getting Started
 
