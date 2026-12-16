@@ -11,7 +11,11 @@ BookDialog::BookDialog(QWidget *parent, Book *existing) : QDialog(parent)
     priceBox = new QDoubleSpinBox;
     quantityBox = new QSpinBox;
     priceBox->setMaximum(100000);
+    priceBox->setSuffix(" EGP");
     quantityBox->setMaximum(100000);
+    isbnBox->setPlaceholderText("10 or 13 digits, e.g. 9780132350884");
+    titleBox->setPlaceholderText("Required");
+    setMinimumWidth(420);
 
     QFormLayout *form = new QFormLayout(this);
     form->addRow("ISBN", isbnBox);
@@ -21,6 +25,9 @@ BookDialog::BookDialog(QWidget *parent, Book *existing) : QDialog(parent)
     form->addRow("Price", priceBox);
     form->addRow("Quantity", quantityBox);
     QDialogButtonBox *box = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
+    box->button(QDialogButtonBox::Ok)->setText("Save");
+    box->button(QDialogButtonBox::Ok)->setProperty("kind", "primary");
+    form->setSpacing(10);
     form->addRow(box);
     connect(box, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(box, &QDialogButtonBox::rejected, this, &QDialog::reject);
@@ -33,6 +40,7 @@ BookDialog::BookDialog(QWidget *parent, Book *existing) : QDialog(parent)
         categoryBox->setText(qs(existing->getCategory()));
         priceBox->setValue(existing->getPrice());
         quantityBox->setValue(existing->getQuantity());
+        titleBox->setFocus();
     }
 }
 

@@ -33,7 +33,7 @@ public:
     }
 
     void clear()   { items.clear(); }
-    bool isEmpty() { return items.empty(); }
+    bool isEmpty() const { return items.empty(); }
 
     vector<OrderItem> getItems() const { return items; }
 
