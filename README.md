@@ -52,15 +52,15 @@ classDiagram
 
 | Class | Responsibility |
 |---|---|
-| `Book` | Book details, validated ISBN (10 or 13 with checksum) and stock |
+| `Book` | Book details and stock quantity |
 | `Customer` | Customer data |
-| `OrderItem`, `Order` | A sale and its lines; money is stored as whole cents |
+| `OrderItem`, `Order` | A sale and the books in it |
 | `Inventory` | Add, remove, search and sell books |
-| `Cart` | The sale being built; merges repeated books and checks stock |
-| `Bookshop` | All business rules: checkout, IDs, reports. Saves after every change |
-| `StorageManager` | Loads and saves the data files; reports bad lines instead of skipping them |
+| `Cart` | The current sale; adds up the same book and checks stock |
+| `Bookshop` | The business rules: checkout, customer IDs and reports |
+| `StorageManager` | Saves and loads data files, and reports the line of a broken record |
 | `User`, `Admin`, `Cashier` | Role-based access to system functions |
-| `MainWindow`, `BookDialog`, `CustomerDialog` | The Qt interface; display only, no business logic |
+| `MainWindow` | The Qt window; it only shows data and calls `Bookshop` |
 
 ### OOP Concepts
 
@@ -74,37 +74,22 @@ classDiagram
 
 ```
 bookshop-management-system/
-├── src/
-│   ├── main.cpp
-│   ├── models/      book, customer, order, order-item, isbn, money
-│   ├── roles/       user, admin, cashier
-│   ├── core/        bookshop, inventory, cart, reports
-│   ├── storage/     storage-manager
-│   └── ui/          main-window, book-dialog, customer-dialog, format
-├── resources/
-│   ├── style.qss    dark theme
-│   └── seed/        starting books, customers and sales
-└── CMakeLists.txt
+├── main.cpp              # Entry point and dark theme
+├── Book.h                # Book
+├── Customer.h            # Customer
+├── OrderItem.h           # One book in a sale
+├── Order.h               # A full sale
+├── User.h                # User, Admin, Cashier
+├── Inventory.h           # Book collection and search
+├── Cart.h                # The current sale
+├── StorageManager.h      # Save and load files
+├── Bookshop.h / .cpp     # Business logic
+├── MainWindow.h / .cpp   # Qt interface
+├── CMakeLists.txt
+└── data/                 # books.txt, customers.txt, sales.txt
 ```
 
-## Data
-
-On first run the seed files are copied to the app data folder, and every change is saved there:
-
-- Windows: `%APPDATA%/Bookshop`
-- Linux: `~/.local/share/Bookshop`
-- macOS: `~/Library/Application Support/Bookshop`
-
-Files are written atomically, so a crash while saving never leaves a half-written file. If a file has a broken line, the app names the file and line and stops instead of dropping it.
-
-## Keyboard
-
-| Key | Action |
-|---|---|
-| `Ctrl+F` | Search books |
-| `Enter` / double-click | Edit the selected book or customer |
-| `Delete` | Delete the selected book or customer, or remove the selected sale item |
-| `Alt` + underlined letter | Switch tabs and jump to fields |
+Double-click a book or customer to edit it.
 
 ## Getting Started
 

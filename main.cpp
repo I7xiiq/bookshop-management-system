@@ -1,3 +1,7 @@
+#include "MainWindow.h"
+
+// Dark theme colors
+static const char *STYLE = R"(
 QWidget { background: #1e2128; color: #e4e6eb; font-size: 14px; }
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QTableWidget, QListWidget {
     background: #272b34; border: 1px solid #3a3f4b; border-radius: 6px; padding: 5px; }
@@ -14,3 +18,37 @@ QTabWidget::pane { border: none; }
 QGroupBox { border: 1px solid #3a3f4b; border-radius: 8px; margin-top: 12px; padding: 10px; }
 QGroupBox::title { subcontrol-origin: margin; left: 12px; }
 QLabel#total { font-size: 20px; font-weight: bold; }
+)";
+
+int main(int argc, char *argv[])
+{
+    QApplication app(argc, argv);
+    app.setStyle("Fusion");
+    app.setStyleSheet(STYLE);
+    QDir().mkpath(DATA_DIR);
+
+    Bookshop *shop;
+    try {
+        shop = new Bookshop(DATA_DIR);
+    }
+    catch (const exception &e) {
+        QMessageBox::critical(nullptr, "Cannot load data", e.what());
+        return 1;
+    }
+
+    bool ok;
+    QString role = QInputDialog::getItem(nullptr, "Bookshop", "Sign in as:",
+                                         {"Admin", "Cashier"}, 0, false, &ok);
+    if (!ok) return 0;
+
+    Admin admin("Admin");
+    Cashier cashier("Cashier");
+    User *user = &cashier;
+    if (role == "Admin") user = &admin;
+
+    MainWindow window(shop, user);
+    window.show();
+    int result = app.exec();
+    delete shop;
+    return result;
+}
