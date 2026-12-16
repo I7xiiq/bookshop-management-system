@@ -1,8 +1,7 @@
-#include "MainWindow.h"
-
-static QString qs(const string &s) { return QString::fromStdString(s); }
-static QString money(double v) { return QString::number(v, 'f', 2) + " EGP"; }
-static string clean(QString s) { return s.remove('|').trimmed().toStdString(); }
+#include "ui/main-window.h"
+#include "ui/book-dialog.h"
+#include "ui/customer-dialog.h"
+#include "ui/format.h"
 
 MainWindow::MainWindow(Bookshop *s, User *u)
 {
@@ -160,43 +159,12 @@ QString MainWindow::customerName(int id)
 }
 
 // ---------- Books ----------
-void MainWindow::bookForm(QString isbn)
+void MainWindow::addBook()
 {
-    QDialog dialog(this);
-    dialog.setWindowTitle(isbn.isEmpty() ? "Add Book" : "Edit Book");
-    QFormLayout *form = new QFormLayout(&dialog);
-    QLineEdit *i = new QLineEdit, *t = new QLineEdit, *a = new QLineEdit, *c = new QLineEdit;
-    QDoubleSpinBox *p = new QDoubleSpinBox;
-    QSpinBox *q = new QSpinBox;
-    p->setMaximum(100000);
-    q->setMaximum(100000);
-    form->addRow("ISBN", i);
-    form->addRow("Title", t);
-    form->addRow("Author", a);
-    form->addRow("Category", c);
-    form->addRow("Price", p);
-    form->addRow("Quantity", q);
-    QDialogButtonBox *box = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
-    form->addRow(box);
-    connect(box, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
-    connect(box, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
-
-    if (!isbn.isEmpty()) {
-        Book b = shop->getInventory().getBook(isbn.toStdString());
-        i->setText(isbn);
-        i->setReadOnly(true);
-        t->setText(qs(b.getTitle()));
-        a->setText(qs(b.getAuthor()));
-        c->setText(qs(b.getCategory()));
-        p->setValue(b.getPrice());
-        q->setValue(b.getQuantity());
-    }
-
+    BookDialog dialog(this, nullptr);
     while (dialog.exec() == QDialog::Accepted) {
         try {
-            Book b(clean(i->text()), clean(t->text()), clean(a->text()), clean(c->text()), p->value(), q->value());
-            if (isbn.isEmpty()) shop->addBook(b);
-            else shop->updateBook(b);
+            shop->addBook(dialog.getBook());
             refresh();
             return;
         }
@@ -204,11 +172,21 @@ void MainWindow::bookForm(QString isbn)
     }
 }
 
-void MainWindow::addBook() { bookForm(""); }
-
 void MainWindow::editBook()
 {
-    if (!selected(bookTable).isEmpty()) bookForm(selected(bookTable));
+    QString isbn = selected(bookTable);
+    if (isbn.isEmpty()) return;
+
+    Book book = shop->getInventory().getBook(isbn.toStdString());
+    BookDialog dialog(this, &book);
+    while (dialog.exec() == QDialog::Accepted) {
+        try {
+            shop->updateBook(dialog.getBook());
+            refresh();
+            return;
+        }
+        catch (const exception &e) { showError(e); }
+    }
 }
 
 void MainWindow::deleteBook()
@@ -224,30 +202,12 @@ void MainWindow::deleteBook()
 }
 
 // ---------- Customers ----------
-// id = 0 means a new customer
-void MainWindow::customerForm(int id)
+void MainWindow::addCustomer()
 {
-    QDialog dialog(this);
-    dialog.setWindowTitle(id == 0 ? "Add Customer" : "Edit Customer");
-    QFormLayout *form = new QFormLayout(&dialog);
-    QLineEdit *name = new QLineEdit, *phone = new QLineEdit;
-    form->addRow("Name", name);
-    form->addRow("Phone", phone);
-    QDialogButtonBox *box = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
-    form->addRow(box);
-    connect(box, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
-    connect(box, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
-
-    if (id != 0) {
-        Customer c = shop->getCustomer(id);
-        name->setText(qs(c.getName()));
-        phone->setText(qs(c.getPhone()));
-    }
-
+    CustomerDialog dialog(this, nullptr);
     while (dialog.exec() == QDialog::Accepted) {
         try {
-            if (id == 0) shop->addCustomer(clean(name->text()), clean(phone->text()));
-            else shop->updateCustomer(Customer(id, clean(name->text()), clean(phone->text())));
+            shop->addCustomer(dialog.getName(), dialog.getPhone());
             refresh();
             return;
         }
@@ -255,12 +215,21 @@ void MainWindow::customerForm(int id)
     }
 }
 
-void MainWindow::addCustomer() { customerForm(0); }
-
 void MainWindow::editCustomer()
 {
     int id = selected(customerTable).toInt();
-    if (id != 0) customerForm(id);
+    if (id == 0) return;
+
+    Customer customer = shop->getCustomer(id);
+    CustomerDialog dialog(this, &customer);
+    while (dialog.exec() == QDialog::Accepted) {
+        try {
+            shop->updateCustomer(Customer(id, dialog.getName(), dialog.getPhone()));
+            refresh();
+            return;
+        }
+        catch (const exception &e) { showError(e); }
+    }
 }
 
 void MainWindow::deleteCustomer()

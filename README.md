@@ -53,14 +53,14 @@ classDiagram
 | Class | Responsibility |
 |---|---|
 | `Book` | Book details and stock quantity |
-| `Customer` | Customer data |
+| `Customer` | Customer data (phone must be digits) |
 | `OrderItem`, `Order` | A sale and the books in it |
 | `Inventory` | Add, remove, search and sell books |
 | `Cart` | The current sale; adds up the same book and checks stock |
 | `Bookshop` | The business rules: checkout, customer IDs and reports |
-| `StorageManager` | Saves and loads data files, and reports the line of a broken record |
+| `StorageManager` | Saves safely and loads data files; reports the line of a broken record |
 | `User`, `Admin`, `Cashier` | Role-based access to system functions |
-| `MainWindow` | The Qt window; it only shows data and calls `Bookshop` |
+| `MainWindow`, `BookDialog`, `CustomerDialog` | The Qt interface; it only shows data and calls `Bookshop` |
 
 ### OOP Concepts
 
@@ -74,19 +74,15 @@ classDiagram
 
 ```
 bookshop-management-system/
-├── main.cpp              # Entry point and dark theme
-├── Book.h                # Book
-├── Customer.h            # Customer
-├── OrderItem.h           # One book in a sale
-├── Order.h               # A full sale
-├── User.h                # User, Admin, Cashier
-├── Inventory.h           # Book collection and search
-├── Cart.h                # The current sale
-├── StorageManager.h      # Save and load files
-├── Bookshop.h / .cpp     # Business logic
-├── MainWindow.h / .cpp   # Qt interface
-├── CMakeLists.txt
-└── data/                 # books.txt, customers.txt, sales.txt
+├── src/
+│   ├── main.cpp      Entry point and dark theme
+│   ├── models/       book, customer, order, order-item
+│   ├── roles/        user, admin, cashier
+│   ├── core/         bookshop, inventory, cart, reports
+│   ├── storage/      storage-manager
+│   └── ui/           main-window, book-dialog, customer-dialog, format
+├── data/             books.txt, customers.txt, sales.txt
+└── CMakeLists.txt
 ```
 
 Double-click a book or customer to edit it.

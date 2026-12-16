@@ -1,4 +1,5 @@
 #pragma once
+#include <cctype>
 #include <stdexcept>
 #include <string>
 using namespace std;
@@ -12,6 +13,8 @@ public:
     Customer(int i, string n, string p)
     {
         if (n.empty()) throw invalid_argument("Name is empty");
+        for (char ch : p)
+            if (!isdigit(ch)) throw invalid_argument("Phone can only contain digits");
         id = i;
         name = n;
         phone = p;

@@ -1,18 +1,9 @@
 #pragma once
-#include "Cart.h"
-#include "Customer.h"
-#include "Inventory.h"
-#include "Order.h"
-
-struct DailyTotal {
-    string date;
-    double total;
-};
-
-struct BestSeller {
-    string title;
-    int copies;
-};
+#include "core/cart.h"
+#include "models/customer.h"
+#include "core/inventory.h"
+#include "core/reports.h"
+#include "models/order.h"
 
 class Bookshop {
 private:

@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
-#include "Book.h"
-#include "OrderItem.h"
+#include "models/book.h"
+#include "models/order-item.h"
 
 class Cart {
 private:

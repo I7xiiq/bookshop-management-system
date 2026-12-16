@@ -1,6 +1,6 @@
 #pragma once
 #include <vector>
-#include "Book.h"
+#include "models/book.h"
 
 class Inventory {
 private:

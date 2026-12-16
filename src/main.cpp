@@ -1,4 +1,6 @@
-#include "MainWindow.h"
+#include "roles/admin.h"
+#include "roles/cashier.h"
+#include "ui/main-window.h"
 
 // Dark theme colors
 static const char *STYLE = R"(

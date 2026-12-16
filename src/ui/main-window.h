@@ -1,7 +1,7 @@
 #pragma once
 #include <QtWidgets>
-#include "Bookshop.h"
-#include "User.h"
+#include "core/bookshop.h"
+#include "roles/user.h"
 
 class MainWindow : public QWidget {
 public:
@@ -24,8 +24,6 @@ private:
     QString selected(QTableWidget *table);
     void showError(const exception &e);
 
-    void bookForm(QString isbn);
-    void customerForm(int id);
     QString customerName(int id);
 
     void addBook();

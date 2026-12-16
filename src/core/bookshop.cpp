@@ -1,7 +1,7 @@
-#include "Bookshop.h"
+#include "core/bookshop.h"
 #include <algorithm>
 #include <map>
-#include "StorageManager.h"
+#include "storage/storage-manager.h"
 
 Bookshop::Bookshop(string dir)
 {
